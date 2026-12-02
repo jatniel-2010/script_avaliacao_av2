@@ -353,3 +353,19 @@ INNER JOIN requisito_aplicativo r
 WHERE r.tipo = 'RECOMENDADO'
 ORDER BY r.ram_minima_mb DESC;
 
+
+
+SELECT 
+    u.nome AS destinatario,
+    n.titulo,
+    n.mensagem 
+FROM 
+    notificacao n
+INNER JOIN 
+    usuario u ON n.fk_usuario = u.id_usuario
+WHERE 
+    n.lida = FALSE
+ORDER BY 
+    n.titulo ASC
+LIMIT 3;
+
