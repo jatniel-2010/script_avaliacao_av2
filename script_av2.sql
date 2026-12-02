@@ -333,6 +333,7 @@ INNER JOIN
 ON tabela_1.id = tabela_2.fk
 WHERE        
 
+--atividade_3
 SELECT 
     d.modelo AS modelo_dispositivo,
     d.versao_so,
