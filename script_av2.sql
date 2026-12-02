@@ -323,6 +323,15 @@ SELECT * FROM diagnostico_compatibilidade;
 -- 10. Testar tabela sessao_usuario
 SELECT * FROM sessao_usuario;
 
+SELECT
+      campo_1
+      campo_2
+FROM  
+     tabela_1
+INNER JOIN         
+      tabela_2
+ON tabela_1.id = tabela_2.fk
+WHERE        
 
 SELECT 
     d.modelo AS modelo_dispositivo,
@@ -332,4 +341,15 @@ FROM dispositivo d
 INNER JOIN usuario u ON d.fk_usuario = u.id_usuario
 WHERE d.sistema_operacional = 'iOS'
 ORDER BY d.versao_so DESC;
+
+
+SELECT 
+    a.nome AS nome_aplicativo,
+    r.so_minimo,
+    r.ram_minima_mb
+FROM aplicativo a
+INNER JOIN requisito_aplicativo r 
+    ON a.id_aplicativo = r.fk_aplicativo
+WHERE r.tipo = 'RECOMENDADO'
+ORDER BY r.ram_minima_mb DESC;
 
