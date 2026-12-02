@@ -323,3 +323,13 @@ SELECT * FROM diagnostico_compatibilidade;
 -- 10. Testar tabela sessao_usuario
 SELECT * FROM sessao_usuario;
 
+
+SELECT 
+    d.modelo AS modelo_dispositivo,
+    d.versao_so,
+    u.nome AS proprietario
+FROM dispositivo d
+INNER JOIN usuario u ON d.fk_usuario = u.id_usuario
+WHERE d.sistema_operacional = 'iOS'
+ORDER BY d.versao_so DESC;
+
